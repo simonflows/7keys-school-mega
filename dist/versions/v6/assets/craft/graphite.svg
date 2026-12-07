@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" fill="none">
+  <defs>
+    <filter id="lead" x="-4%" y="-8%" width="108%" height="116%">
+      <feTurbulence baseFrequency=".63" numOctaves="2" seed="71" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#lead)" stroke="#333d3a" stroke-linecap="round">
+    <path d="M8 87c58 24 113 24 165 12 46-11 60-29 54-48-7-21-46-32-53-5-7 30 55 42 100 19 26-14 52-41 64-56" stroke-width="3.3" opacity=".8"/>
+    <path d="M15 90c57 21 112 20 154 10 47-12 64-29 57-47-10-24-45-31-50-6-6 28 54 39 99 17 26-14 52-40 62-55" stroke-width="1.4" opacity=".48"/>
+    <path d="M28 94c56 19 109 15 150 3 32-9 49-20 50-37m-55-12c-3 27 61 38 104 14 26-15 47-35 57-49" stroke-width=".9" opacity=".46"/>
+  </g>
+</svg>

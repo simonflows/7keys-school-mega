@@ -1,0 +1,96 @@
+.site-v14 {
+  --wrap: 1360px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --midis-orange: #e85a24;
+  --midis-charcoal: #231a2d;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Theme browser surfaces (craft-floor) */
+.site-v14 ::selection {
+  background: #eadcf5;
+  color: #1c112c;
+}
+
+.site-v14 :is(input, textarea) {
+  caret-color: #662d91;
+}
+
+.site-v14 :is(time, .eleven-tuition-rate strong, .eleven-tuition-annual, .step-number) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inline Animated School Brand Logo */
+.site-v14 .brand {
+  color: #57258c;
+  transition: transform 140ms var(--ease-out);
+}
+
+.site-v14 .brand:active {
+  transform: scale(0.97);
+}
+
+.site-v14 .site-footer .brand {
+  color: #f6effb;
+}
+
+.site-v14 .site-footer .school-logo {
+  filter: none;
+}
+
+.site-v14 .school-logo {
+  display: block;
+  width: clamp(144px, 13vw, 182px);
+  height: auto;
+  overflow: visible;
+}
+
+.site-v14 .school-logo .logo-key {
+  transform-box: fill-box;
+  transform-origin: 55% 48%;
+  transition: transform 280ms var(--ease-out);
+}
+
+.site-v14 .school-logo .logo-spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.7) translate(-2px, 2px);
+  transition: opacity 180ms ease, transform 280ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-v14 .brand:hover .logo-key {
+    transform: rotate(-11deg) scale(1.06);
+  }
+  .site-v14 .brand:hover .logo-spark {
+    opacity: 1;
+    transform: scale(1) translate(2px, -2px);
+  }
+}
+
+/* Living hand-drawn SVG accents on Practice & Timeline icons */
+@keyframes v14-svg-trace {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-v14 [data-alive-svg].is-alive svg :is(path, rect, circle, ellipse) {
+    animation: v14-svg-trace 680ms var(--ease-out) both;
+  }
+}
+
+/* Split-color warm orange touch on inner page headings & subtle elevation balance */
+.site-v14 .page-top-grid .lead::after {
+  filter: hue-rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-v14 .brand,
+  .site-v14 .school-logo .logo-key,
+  .site-v14 .school-logo .logo-spark {
+    transition: none;
+    animation: none;
+  }
+}

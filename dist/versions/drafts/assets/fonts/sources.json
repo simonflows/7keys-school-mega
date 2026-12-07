@@ -1,0 +1,44 @@
+[
+  {
+    "font": "Golos",
+    "cyrillic": true,
+    "bytes": 60088,
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/golostext/GolosText%5Bwght%5D.ttf",
+    "format": "WOFF, Cyrillic subset"
+  },
+  {
+    "font": "Caveat",
+    "cyrillic": true,
+    "bytes": 176328,
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf",
+    "format": "WOFF, Cyrillic subset"
+  },
+  {
+    "font": "RobotoCondensed",
+    "cyrillic": true,
+    "bytes": 127228,
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/robotocondensed/RobotoCondensed%5Bwght%5D.ttf",
+    "format": "WOFF, Cyrillic subset"
+  },
+  {
+    "font": "Prata",
+    "cyrillic": true,
+    "bytes": 33244,
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/prata/Prata-Regular.ttf",
+    "format": "WOFF, Cyrillic subset"
+  },
+  {
+    "font": "Unbounded",
+    "cyrillic": true,
+    "bytes": 94324,
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/unbounded/Unbounded%5Bwght%5D.ttf",
+    "format": "WOFF, Cyrillic subset"
+  },
+  {
+    "font": "Manrope",
+    "cyrillic": true,
+    "bytes": 67912,
+    "format": "WOFF, Cyrillic subset",
+    "source": "https://github.com/google/fonts/tree/main/ofl/manrope"
+  }
+]

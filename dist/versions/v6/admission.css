@@ -1,0 +1,362 @@
+.admission-page {
+  --admission-paper: var(--paper, #f8f6f0);
+  --admission-ink: var(--ink, #152339);
+  --admission-blue: var(--blue, #1d46a6);
+  --admission-marker: var(--marker, #e1ef8e);
+  --admission-line: var(--line, #cbcdd5);
+  --admission-muted: var(--muted, #48536a);
+}
+
+.admission-page :is(section[id], article[id]) { scroll-margin-block-start: 7rem; }
+.admission-page [hidden], [data-question-count][hidden], button[data-question][hidden] { display: none; }
+.admission-page h1, .admission-page h2, .admission-page h3, .admission-page h4, .admission-page p { margin: 0; }
+.admission-page p { max-inline-size: 58ch; }
+.admission-page a { text-underline-offset: .22em; }
+.admission-page :is(a, button, input, select, textarea, summary):focus-visible, button[data-question]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.admission-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, .45fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 8rem);
+  padding-block: clamp(3.75rem, 9.5vw, 9rem) clamp(2.75rem, 7vw, 6.5rem);
+}
+
+.admission-page h1 {
+  font-size: clamp(2.5rem, 8vw, 8.2rem);
+  font-weight: 800;
+  line-height: .96;
+  letter-spacing: -.075em;
+}
+
+.admission-hero > div > p {
+  max-inline-size: 43ch;
+  margin-block: 1.65rem 1.45rem;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.admission-hero-note {
+  border-block-start: 1px solid var(--admission-line);
+  border-block-end: 1px solid var(--admission-line);
+  padding-block: 1rem 1.4rem;
+}
+
+.admission-hero-note span {
+  display: inline-block;
+  margin-block-end: .45rem;
+  color: var(--admission-blue);
+  font: 700 clamp(1.75rem, 3.2vw, 2.85rem)/1.1 Caveat, cursive;
+}
+
+.admission-hero-note p { margin-block-end: .85rem; }
+.admission-hero-note a { color: var(--admission-blue); font-weight: 750; }
+
+.admission-page .admission-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3rem;
+  border: 1px solid transparent;
+  border-radius: .2rem;
+  padding: .68rem 1rem;
+  color: white;
+  background: var(--admission-blue);
+  text-align: center;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.admission-page .admission-button:focus-visible { outline-color: var(--admission-blue); }
+.admission-page .admission-button:hover { filter: brightness(.91); }
+.admission-page .admission-button--outline {
+  border-color: currentColor;
+  color: var(--admission-blue);
+  background: transparent;
+}
+
+.admission-section { padding-block: clamp(2.5rem, 6vw, 6rem); }
+.admission-section h2 {
+  font-size: clamp(2.05rem, 5vw, 4.65rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+
+.admission-routes, .admission-questions, .admission-faq, .contact-details { border-block-start: 1px solid var(--admission-line); }
+.admission-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .85rem;
+  margin-block: clamp(1.4rem, 3vw, 2.35rem);
+}
+
+.admission-modes a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  border: 1px solid var(--admission-line);
+  border-radius: .2rem;
+  padding: .45rem .8rem;
+  color: var(--admission-ink);
+  text-decoration: none;
+  font-weight: 740;
+}
+
+.admission-modes a[aria-current] {
+  border-color: var(--admission-ink);
+  background: var(--admission-marker);
+}
+
+.admission-modes a:hover { border-color: var(--admission-ink); }
+
+.admission-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(1.6rem, 5vw, 6rem);
+  padding-block-start: clamp(1.35rem, 3.8vw, 3.25rem);
+  border-block-start: 2px solid var(--admission-blue);
+}
+
+.admission-route + .admission-route { margin-block-start: 2.5rem; }
+.admission-route[hidden] + .admission-route { margin-block-start: 0; }
+.admission-route h3 {
+  font-size: clamp(1.65rem, 3.9vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+
+.admission-route-intro p { margin-block: .9rem 1.25rem; }
+.admission-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: admission-step;
+}
+
+.admission-steps li {
+  position: relative;
+  border-block-end: 1px solid var(--admission-line);
+  padding: .95rem 0 .95rem 2.4rem;
+  counter-increment: admission-step;
+}
+
+.admission-steps li:first-child { padding-block-start: 0; }
+.admission-steps li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--admission-blue);
+  font-weight: 800;
+  content: counter(admission-step, decimal-leading-zero);
+}
+
+.admission-steps h4 { font-weight: 800; font-size: clamp(1rem, 2vw, 1.25rem); }
+.admission-steps p { margin-block-start: .4rem; }
+
+.admission-questions, .admission-visit-layout, .admission-faq, .contact-details {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.6rem, 6vw, 7rem);
+}
+
+.admission-questions-intro > p, .admission-visit-intro > p { margin-block-start: 1rem; }
+.admission-suggestions { margin-block-start: 1.4rem; }
+.admission-page summary { cursor: pointer; font-weight: 800; }
+.admission-suggestions summary { width: fit-content; min-block-size: 2.75rem; padding-block: .55rem; }
+.admission-suggestions ul { margin: 0; padding: 0; list-style: none; }
+.admission-suggestions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 2.75rem;
+  border-block-start: 1px solid var(--admission-line);
+  padding-block: .38rem;
+}
+
+.admission-question-add {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  min-block-size: 2.75rem;
+  border: 1px solid var(--admission-blue);
+  border-radius: 50%;
+  color: var(--admission-blue);
+  background: transparent;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+button[data-question][aria-pressed='true'] {
+  border-color: var(--ink, #152339);
+  color: var(--ink, #152339);
+  background: var(--marker, #e1ef8e);
+}
+
+.admission-notebook {
+  border: 1px solid var(--admission-blue);
+  border-block-start-width: 7px;
+  padding: clamp(1.15rem, 3.4vw, 2.35rem);
+  background: color-mix(in srgb, var(--admission-paper) 94%, var(--admission-blue));
+}
+
+.admission-notebook h3 {
+  color: var(--admission-blue);
+  font: 700 clamp(2rem, 4.7vw, 3.6rem)/1 Caveat, cursive;
+}
+
+.admission-notebook [data-question-empty] { margin-block: .65rem 1.4rem; }
+.admission-question-list { margin-block: .75rem 1.35rem; padding-inline-start: 1.2rem; }
+.admission-question-list li {
+  border-block-end: 1px solid var(--admission-line);
+  padding-block: .43rem;
+  overflow-wrap: anywhere;
+}
+
+.admission-question-list li::marker { color: var(--admission-blue); font-weight: 800; }
+.admission-question-list button { margin-inline-start: .55rem; }
+.admission-question-list button, .admission-inline-actions button {
+  min-block-size: 2.75rem;
+  border: 0;
+  padding: .25rem .25rem;
+  color: var(--admission-blue);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.admission-question-form label, .admission-field-grid label, .admission-copy-output label, .admission-draft label { font-weight: 750; }
+.admission-question-form > div { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .45rem .64rem; }
+.admission-question-form input { flex: 1 1 11rem; }
+.admission-question-form p, .admission-form-note, .admission-status { color: var(--admission-muted); font-size: .88rem; }
+.admission-inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .85rem; margin-block-start: .75rem; }
+.admission-copy-output { margin-block-start: .65rem; }
+.admission-status:not(:empty) { margin-block-start: .65rem; }
+.admission-screen-reader {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.admission-visit { color: white; background: var(--admission-blue); }
+.admission-visit-intro address, .contact-methods address {
+  display: grid;
+  justify-items: start;
+  gap: .65rem;
+  margin-block: 1.5rem .75rem;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.admission-visit-intro address a, .contact-methods address a {
+  color: inherit;
+  font-size: clamp(1.08rem, 2.25vw, 1.65rem);
+  font-weight: 800;
+}
+
+.admission-inquiry {
+  min-inline-size: 0;
+  padding: clamp(1.15rem, 3.4vw, 2.35rem);
+  color: var(--admission-ink);
+  background: var(--admission-paper);
+}
+
+.admission-inquiry fieldset { min-inline-size: 0; border: 0; margin: 0; padding: 0; }
+.admission-inquiry legend {
+  max-inline-size: 100%;
+  margin-block-end: 1.1rem;
+  padding: 0;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.admission-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-block-end: 1.05rem; }
+.admission-field-wide { grid-column: 1 / -1; }
+.admission-page :is(input:not([type='checkbox']), textarea, select) {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  border: 1px solid var(--admission-line);
+  border-radius: .2rem;
+  padding: .6rem;
+  color: var(--admission-ink);
+  background: var(--admission-paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.admission-page :is(textarea, select, .admission-field-grid input) { margin-block-start: .35rem; }
+.admission-page textarea { resize: vertical; }
+.admission-page [aria-invalid='true'] { border-color: #9c2921; }
+.admission-error { display: block; color: #9c2921; font-size: .83rem; font-weight: 650; }
+.admission-error:not(:empty) { margin-block-start: .27rem; }
+.admission-optional { color: var(--admission-muted); font-weight: 500; }
+.admission-attach { display: flex; align-items: start; gap: .55rem; min-block-size: 2.75rem; cursor: pointer; }
+.admission-attach input { inline-size: 1.25rem; block-size: 1.25rem; margin: .13rem 0 0; accent-color: var(--admission-blue); }
+.admission-inquiry .admission-form-note { margin-block-start: .7rem; }
+.admission-draft { margin-block-start: 1.35rem; border-block-start: 1px solid var(--admission-line); padding-block-start: 1.2rem; }
+.admission-draft > p { margin-block: .5rem .75rem; }
+.admission-draft p a { color: var(--admission-blue); overflow-wrap: anywhere; }
+.admission-draft textarea { min-block-size: 8rem; }
+
+.admission-faq details { border-block-start: 1px solid var(--admission-line); padding-block: .9rem; }
+.admission-faq details:last-child { border-block-end: 1px solid var(--admission-line); }
+.admission-faq details p { margin-block-start: .7rem; }
+.contact-page .admission-hero { grid-template-columns: 1fr; }
+.contact-details h2 { font-size: clamp(1.35rem, 3vw, 2.2rem); letter-spacing: -.04em; }
+.contact-address address {
+  margin-block: 1.15rem .85rem;
+  font-size: clamp(2rem, 5.2vw, 5rem);
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+
+.contact-details a { color: var(--admission-blue); }
+
+@media (max-width: 48rem) {
+  .admission-hero, .admission-route, .admission-questions, .admission-visit-layout, .admission-faq, .contact-details { grid-template-columns: minmax(0, 1fr); }
+  .admission-hero { row-gap: 2rem; }
+  .admission-hero-note { max-inline-size: 26rem; }
+}
+
+@media (max-width: 29rem) {
+  .admission-field-grid { grid-template-columns: minmax(0, 1fr); }
+  .admission-modes { gap: .45rem; }
+  .admission-modes a { font-size: .9rem; padding-inline: .5rem; }
+}
+
+@media print {
+  html[data-print-tour-sheet], html[data-print-tour-sheet] body { margin: 0; background: white; }
+  [data-print-tour-sheet] :is(header, footer),
+  [data-print-tour-sheet] .admission-page > :not(.admission-questions),
+  [data-print-tour-sheet] .admission-questions-intro > :not(h2),
+  [data-print-tour-sheet] .admission-notebook > :not(.admission-question-list),
+  [data-print-tour-sheet] .admission-question-list button { display: none !important; }
+  [data-print-tour-sheet] .admission-questions,
+  [data-print-tour-sheet] .admission-notebook { display: block; border: 0; padding: 0; color: black; background: white; }
+  [data-print-tour-sheet] .admission-questions h2 { font-size: 24pt; }
+  [data-print-tour-sheet] .admission-question-list li {
+    min-block-size: 2.6cm;
+    break-inside: avoid;
+    border-block-end: 1px solid #999;
+  }
+}

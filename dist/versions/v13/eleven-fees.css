@@ -1,0 +1,150 @@
+.eleven-tuition {
+  padding-block: clamp(48px, 6vw, 88px);
+  background: var(--eleven-tuition-bg, #f8f2e7);
+  color: var(--eleven-tuition-text, #281a31);
+}
+
+.eleven-tuition-layout {
+  display: grid;
+  gap: clamp(12px, 2vw, 24px);
+  container-type: inline-size;
+}
+
+.eleven-tuition-intro h2 {
+  color: inherit;
+  margin: 0 0 8px;
+}
+
+.eleven-tuition-intro p,
+.eleven-tuition-scope,
+.eleven-tuition-annual {
+  color: var(--eleven-tuition-muted, #594364);
+}
+
+.eleven-tuition-rates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px clamp(16px, 3vw, 32px);
+  margin: 0;
+}
+
+.eleven-tuition-rate {
+  margin: 0;
+  padding: clamp(16px, 2.7vw, 30px);
+  background: var(--eleven-tuition-paper, #fffcf5);
+  border: 1px solid var(--eleven-tuition-border, #d7c6de);
+  border-radius: 12px;
+}
+
+.eleven-tuition-rate dt {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-block-end: 6px;
+  font-weight: 750;
+}
+
+.eleven-tuition-scope,
+.eleven-tuition-annual {
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+.eleven-tuition-rate dd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0;
+}
+
+.eleven-tuition-rate strong {
+  color: var(--eleven-tuition-accent, #602c85);
+  font-size: clamp(1.76rem, 3vw, 3.2rem);
+  font-weight: 780;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+}
+
+.eleven-tuition-rate .eleven-tuition-annual {
+  display: block;
+  margin-block-start: 4px;
+}
+
+.eleven-tuition-includes {
+  margin: 0;
+  max-inline-size: 55ch;
+}
+
+.eleven-tuition-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-block-size: 44px;
+  color: var(--eleven-tuition-accent, #602c85);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.eleven-tuition-link svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+@container (min-width: 38rem) {
+  .eleven-tuition-rates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.eleven-tuition-intro {position:relative;padding-right:clamp(58px,9vw,125px)}
+.eleven-tuition-intro h2 {font:800 clamp(36px,5.1vw,76px)/1.04 Manrope,sans-serif;letter-spacing:-.06em;text-wrap:balance}
+.tuition-sketch {position:absolute;right:0;top:50%;translate:0 -50%;width:clamp(54px,8vw,108px);height:auto;transform:rotate(7deg);transition:transform 280ms cubic-bezier(0.23,1,0.32,1)}
+.eleven-tuition-rate {position:relative;border-bottom:3px double #cfbccb;transition:transform 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1), border-color 220ms ease}
+.v13-tuition-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  gap: 2px;
+  margin-top: 14px;
+  padding: 4px;
+  border: 1px solid #d5c3df;
+  border-radius: 99px;
+  background: #f1e8f6;
+}
+.v13-tuition-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  height: calc(100% - 8px);
+  border-radius: 99px;
+  background: #602c85;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), width 240ms cubic-bezier(0.23, 1, 0.32, 1), opacity 120ms ease;
+}
+.v13-tuition-thumb.is-ready { opacity: 1; }
+.v13-tuition-toggle button {
+  position: relative;
+  z-index: 1;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: transparent;
+  color: #4f286e;
+  font: 700 .86rem/1.2 Manrope, sans-serif;
+  transition: color 180ms ease;
+}
+.v13-tuition-toggle button[aria-pressed="true"] { color: #fff; }
+.v13-tuition-toggle:not(:has(.v13-tuition-thumb.is-ready)) button[aria-pressed="true"] { background: #602c85; }
+@media(hover:hover) and (pointer:fine){
+  .eleven-tuition-rate:hover { transform: translateY(-2px); border-color: #b795cc; box-shadow: 0 12px 26px rgb(40 20 60 / .07); }
+  .eleven-tuition-intro:hover .tuition-sketch { transform: rotate(2deg) scale(1.04); }
+}
+@media(prefers-reduced-motion:no-preference){
+  .eleven-tuition-intro[data-journal-entry="shown"] .tuition-sketch {animation:receipt-settle .4s ease-out both}
+  @keyframes receipt-settle {from{opacity:.4;transform:rotate(-3deg) translateY(-5px)}to{opacity:1;transform:rotate(7deg)}}
+}

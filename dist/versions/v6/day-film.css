@@ -1,0 +1,20 @@
+.sk-film{width:min(100%,27rem);margin:28px 0 0;color:white}
+.sk-film-image{position:relative;isolation:isolate;padding:5px;background:var(--paper);transform:rotate(-1.7deg);width:96%;margin-inline-start:1%;box-shadow:2px 4px 0 #102982}
+.sk-film-image img{width:100%;aspect-ratio:2.14;object-fit:cover}
+.sk-film-image:has(img[hidden]){aspect-ratio:2.14;background:#d5dcd3}
+.sk-film-bracket{position:absolute;width:clamp(29px,4vw,48px);bottom:8%;left:-8px;height:auto;color:var(--marker)}
+.sk-film-caption{position:absolute;right:6px;bottom:7px;padding:1px 8px;color:var(--blue);background:var(--paper);font:600 1.45rem/1.25 Caveat,cursive;max-width:85%}
+.sk-film figcaption{font-size:.8rem;color:#e8edff;margin-top:8px}
+.sk-film-control{margin-top:16px}
+.sk-film-label{display:block;font-size:.875rem;color:white;line-height:1.45;font-weight:600}
+.sk-film input{display:block;width:100%;appearance:none;background:transparent;height:40px;margin:1px 0 0;border:0;cursor:ew-resize;touch-action:pan-y}
+.sk-film input::-webkit-slider-runnable-track{height:3px;background:#c7d2f4;border-radius:45% 6% 32% 10%}
+.sk-film input::-moz-range-track{height:3px;background:#c7d2f4}
+.sk-film input::-webkit-slider-thumb{appearance:none;width:40px;height:29px;margin-top:-22px;background:url("assets/craft/pencil.svg") center / 40px auto no-repeat;transform:rotate(-30deg)}
+.sk-film input::-moz-range-thumb{border:none;border-radius:0;width:40px;height:29px;background:transparent url("assets/craft/pencil.svg") center / 40px auto no-repeat;transform:translateY(-8px) rotate(-30deg)}
+.sk-film-times{display:flex;align-items:center;justify-content:space-between;margin-top:-6px}
+.sk-film-times button{padding:4px 7px;border:0;border-bottom:2px solid transparent;background:none;color:#e8edff;font:inherit;font-size:.875rem;min-height:44px}
+.sk-film-times button[aria-pressed=true]{color:var(--marker);border-bottom-color:currentColor;font-weight:750}
+.sk-film-control :focus-visible{outline:2px solid var(--marker);outline-offset:2px}
+@media(max-width:760px){.sk-film{width:min(100%,400px);margin-block-start:16px}.sk-film-image img{aspect-ratio:2.5}}
+

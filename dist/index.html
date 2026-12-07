@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f2">
+  <meta name="robots" content="noindex,nofollow">
+  <title>7 ключей — все 15 версий сайта</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/Manrope.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="mega-bar" id="mega-bar">
+    <div class="mega-left">
+      <a class="mega-brand" href="./" title="Школа «7 ключей» — сборник версий">
+        <span class="mega-key" aria-hidden="true">7</span>
+        <span class="mega-brand-name">7 ключей</span>
+      </a>
+      <div class="mega-menu-wrap">
+        <button type="button" class="mega-trigger" id="version-menu-btn" aria-expanded="false" aria-controls="version-popover">
+          <span class="mega-trigger-badge" id="active-badge">v15</span>
+          <span class="mega-trigger-label" id="active-title">Финальный сайт · v15</span>
+          <svg class="mega-caret" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="mega-popover" id="version-popover" role="dialog" aria-label="Выбор версии сайта" hidden>
+          <div class="mega-group mega-group--main">
+            <div class="mega-main-row">
+              <button type="button" class="mega-item mega-item--lead is-active" data-select-version="v15">
+                <span class="mega-item-id">v15</span>
+                <span class="mega-item-text">
+                  <strong>Финальный сайт (v8 → v15)</strong>
+                  <small>Актуальная редакция школы полного дня</small>
+                </span>
+                <span class="mega-item-tag">Финал</span>
+              </button>
+              <button type="button" class="mega-evo-toggle" id="evo-drawer-toggle" aria-expanded="true" aria-controls="evo-drawer" title="Показать этапы v8–v15">
+                <span>v8–v15</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="mega-evo-drawer" id="evo-drawer">
+              <button type="button" class="mega-subitem is-active" data-select-version="v15"><span>v15</span><strong>Финал</strong><small>Лента, Caveat, скетчи</small></button>
+              <button type="button" class="mega-subitem" data-select-version="v14"><span>v14</span><strong>Версия 14</strong><small>Тетрадь, МИДиС, кружки</small></button>
+              <button type="button" class="mega-subitem" data-select-version="v13"><span>v13</span><strong>Версия 13</strong><small>Плавные переходы</small></button>
+              <button type="button" class="mega-subitem" data-select-version="v12"><span>v12</span><strong>Версия 12</strong><small>Сценарии и полировка</small></button>
+              <button type="button" class="mega-subitem" data-select-version="v11"><span>v11</span><strong>Версия 11</strong><small>Тарифы 2026/27</small></button>
+              <button type="button" class="mega-subitem" data-select-version="v10"><span>v10</span><strong>Версия 10</strong><small>Мастерская вопросов</small></button>
+              <button type="button" class="mega-subitem" data-select-version="v9"><span>v9</span><strong>Версия 9</strong><small>Живой журнал</small></button>
+              <button type="button" class="mega-subitem" data-select-version="v8"><span>v8</span><strong>Версия 8</strong><small>База финала</small></button>
+            </div>
+          </div>
+
+          <div class="mega-divider" role="separator">Ранние самостоятельные версии</div>
+
+          <div class="mega-early-list">
+            <button type="button" class="mega-item" data-select-version="v7"><span class="mega-item-id">v7</span><span class="mega-item-text"><strong>Версия 7</strong><small>Пять композиций и палитра</small></span></button>
+            <button type="button" class="mega-item" data-select-version="v6"><span class="mega-item-id">v6</span><span class="mega-item-text"><strong>Версия 6</strong><small>Самостоятельная сборка</small></span></button>
+            <button type="button" class="mega-item" data-select-version="v5"><span class="mega-item-id">v5</span><span class="mega-item-text"><strong>Версия 5</strong><small>Альтернативная сетка</small></span></button>
+            <button type="button" class="mega-item" data-select-version="v4"><span class="mega-item-id">v4</span><span class="mega-item-text"><strong>Версия 4</strong><small>Школьные рисунки и формы</small></span></button>
+            <button type="button" class="mega-item" data-select-version="v3"><span class="mega-item-id">v3</span><span class="mega-item-text"><strong>Версия 3</strong><small>Крупная типографика</small></span></button>
+            <button type="button" class="mega-item" data-select-version="v1"><span class="mega-item-id">v1</span><span class="mega-item-text"><strong>Версия 1</strong><small>Первая версия с дудлами</small></span></button>
+            <button type="button" class="mega-item" data-select-version="drafts"><span class="mega-item-id">v2</span><span class="mega-item-text"><strong>Черновики (v2)</strong><small>10 экспериментальных стилей</small></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mega-center" id="evo-strip" aria-label="Переключение этапов v8–v15">
+      <button type="button" class="mega-step" data-evo-prev title="Предыдущая версия">‹</button>
+      <div class="mega-pills">
+        <button type="button" class="mega-pill" data-select-version="v8">v8</button>
+        <button type="button" class="mega-pill" data-select-version="v9">v9</button>
+        <button type="button" class="mega-pill" data-select-version="v10">v10</button>
+        <button type="button" class="mega-pill" data-select-version="v11">v11</button>
+        <button type="button" class="mega-pill" data-select-version="v12">v12</button>
+        <button type="button" class="mega-pill" data-select-version="v13">v13</button>
+        <button type="button" class="mega-pill" data-select-version="v14">v14</button>
+        <button type="button" class="mega-pill is-active" data-select-version="v15">v15</button>
+      </div>
+      <button type="button" class="mega-step" data-evo-next title="Следующая версия">›</button>
+    </div>
+
+    <div class="mega-right">
+      <div class="mega-width-group" role="group" aria-label="Размер экрана">
+        <button type="button" class="mega-width-btn is-active" data-width="wide" aria-pressed="true">Десктоп</button>
+        <button type="button" class="mega-width-btn" data-width="phone" aria-pressed="false">Телефон</button>
+      </div>
+      <a class="mega-open" id="open-live" href="versions/v15/index.html" target="_blank" rel="noopener">
+        <span>Отдельно</span>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M6 3H3v10h10v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button type="button" class="mega-collapse" id="collapse-bar" title="Свернуть панель">Свернуть</button>
+    </div>
+  </header>
+
+  <button type="button" class="mega-restore" id="restore-bar" hidden>
+    <span id="restore-badge">v15</span>
+    <span>Версии ▾</span>
+  </button>
+
+  <main class="mega-stage" id="mega-stage" data-width="wide" aria-busy="false">
+    <iframe class="mega-frame" id="frame-v15" data-frame="v15" src="versions/v15/index.html" title="Школа 7 ключей — Финальный сайт v15"></iframe>
+  </main>
+
+  <noscript>
+    <div class="mega-noscript">
+      Для мгновенного переключения версий включите JavaScript или откройте <a href="versions/v15/index.html">финальную 15-ю версию напрямую</a>.
+    </div>
+  </noscript>
+</body>
+</html>

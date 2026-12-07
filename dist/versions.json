@@ -1,0 +1,152 @@
+[
+  {
+    "id": "v15",
+    "short": "v15",
+    "title": "Финальный сайт · v15",
+    "subtitle": "Рукописный Caveat, бесконечная лента ключей, МИДиС, кружки и фон-скетчи",
+    "family": "main",
+    "source": "../school-v15/dist",
+    "entry": "versions/v15/index.html",
+    "path": "versions/v15/"
+  },
+  {
+    "id": "v14",
+    "short": "v14",
+    "title": "Версия 14",
+    "subtitle": "Тетрадный лист «7 ключей», МИДиС и интерактивные секции",
+    "family": "main",
+    "source": "../school-v14/dist",
+    "entry": "versions/v14/index.html",
+    "path": "versions/v14/"
+  },
+  {
+    "id": "v13",
+    "short": "v13",
+    "title": "Версия 13",
+    "subtitle": "Плавные переходы и интерактивные карточки",
+    "family": "main",
+    "source": "../school-v13/dist",
+    "entry": "versions/v13/index.html",
+    "path": "versions/v13/"
+  },
+  {
+    "id": "v12",
+    "short": "v12",
+    "title": "Версия 12",
+    "subtitle": "Обновлённые сценарии и визуальная полировка",
+    "family": "main",
+    "source": "../school-v12/dist",
+    "entry": "versions/v12/index.html",
+    "path": "versions/v12/"
+  },
+  {
+    "id": "v11",
+    "short": "v11",
+    "title": "Версия 11",
+    "subtitle": "Актуальные тарифы 2026/27 и плавные детали",
+    "family": "main",
+    "source": "../school-v11/dist",
+    "entry": "versions/v11/index.html",
+    "path": "versions/v11/"
+  },
+  {
+    "id": "v10",
+    "short": "v10",
+    "title": "Версия 10",
+    "subtitle": "Мастерская вопросов и бумажный самолётик",
+    "family": "main",
+    "source": "../school-v10/dist",
+    "entry": "versions/v10/index.html",
+    "path": "versions/v10/"
+  },
+  {
+    "id": "v9",
+    "short": "v9",
+    "title": "Версия 9",
+    "subtitle": "Живой журнал и три ответа родителям",
+    "family": "main",
+    "source": "../school-v9/dist",
+    "entry": "versions/v9/index.html",
+    "path": "versions/v9/"
+  },
+  {
+    "id": "v8",
+    "short": "v8",
+    "title": "Версия 8",
+    "subtitle": "Полная структура, ступени и карта дня",
+    "family": "main",
+    "source": "../school-v8/dist",
+    "entry": "versions/v8/index.html",
+    "path": "versions/v8/"
+  },
+  {
+    "id": "v7",
+    "short": "v7",
+    "title": "Версия 7",
+    "subtitle": "Пять композиций дизайна и палитра",
+    "family": "early",
+    "source": "../school-v7/dist",
+    "entry": "versions/v7/index.html",
+    "path": "versions/v7/"
+  },
+  {
+    "id": "v6",
+    "short": "v6",
+    "title": "Версия 6",
+    "subtitle": "Самостоятельная сборка на 21 странице",
+    "family": "early",
+    "source": "../school-v6/dist",
+    "entry": "versions/v6/index.html",
+    "path": "versions/v6/"
+  },
+  {
+    "id": "v5",
+    "short": "v5",
+    "title": "Версия 5",
+    "subtitle": "Альтернативная редакция главной",
+    "family": "early",
+    "source": "../school-v5/dist",
+    "entry": "versions/v5/index.html",
+    "path": "versions/v5/"
+  },
+  {
+    "id": "v4",
+    "short": "v4",
+    "title": "Версия 4",
+    "subtitle": "Школьные рисунки и округлые формы",
+    "family": "early",
+    "source": "../school-v4/dist",
+    "entry": "versions/v4/index.html",
+    "path": "versions/v4/"
+  },
+  {
+    "id": "v3",
+    "short": "v3",
+    "title": "Версия 3",
+    "subtitle": "Крупная типографика и открытая сетка",
+    "family": "early",
+    "source": "../school-v3/dist",
+    "entry": "versions/v3/index.html",
+    "path": "versions/v3/"
+  },
+  {
+    "id": "v1",
+    "short": "v1",
+    "title": "Версия 1",
+    "subtitle": "Первая полная версия с дудлами",
+    "family": "early",
+    "source": "../dist",
+    "entry": "versions/v1/index.html",
+    "path": "versions/v1/"
+  },
+  {
+    "id": "drafts",
+    "short": "Черновики",
+    "title": "Черновики (v2)",
+    "subtitle": "10 экспериментальных стилей главной",
+    "family": "early",
+    "source": "../style-lab/dist",
+    "entry": "versions/drafts/index.html",
+    "path": "versions/drafts/"
+  }
+]

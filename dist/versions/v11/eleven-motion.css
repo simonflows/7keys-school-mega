@@ -1,0 +1,91 @@
+/* A quiet reading rhythm and pencil marks on the school journal. */
+.site-v11 {
+  --ease-pencil: cubic-bezier(.23, 1, .32, 1);
+  --ease-photo: cubic-bezier(.33, 0, .2, 1);
+}
+.site-v11 #main :is(p, .article-body li, .price-includes li, .ten-full-answer p) {
+  font-weight: 540;
+  line-height: 1.55;
+}
+.site-v11 #main :is(.lead,.e8-family-card-copy p,.v8-stages-head p,.n9-answers-chapter>p,.eight-front-heading p) {font-weight:600}
+.site-v11 .site-header .brand, .site-v11 .site-footer .brand {display:inline-flex;align-items:center;align-self:center;width:max-content;padding:0}
+.school-logo {display:block;width:auto;height:clamp(48px,4.3vw,64px);object-fit:contain}
+.site-footer .school-logo {height:72px}
+.site-v11 .front-frames, .site-v11 .front-frame {position:absolute;inset:0}
+.front-frames {z-index:-2;isolation:isolate}
+.front-frame {opacity:0;pointer-events:none}
+.front-frame[data-current] {opacity:1;z-index:1}
+.front-controls {position:absolute;z-index:2;inset:14px 14px auto auto;display:flex;align-items:center;gap:1px;padding:2px;border:1px solid #ffffff61;border-radius:100px;background:#26182ee6;color:white}
+.front-controls[hidden],.stage-browse[hidden] {display:none}
+.front-controls button,.stage-browse button {display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+.front-controls svg,.stage-browse svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.front-controls>span {font:650 13px/1 Manrope,sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.front-controls button:focus-visible {outline-color:white;outline-offset:-3px}
+[data-front-play]:not([data-paused]) .front-play-path,[data-front-play][data-paused] .front-pause-path {display:none}
+.front-play-path {fill:currentColor}
+.stage-browse {display:none}
+.site-v11 .eight-front-heading #home-title span,
+.site-v11 :is(.e8-family-heading,.n9-answers-heading,.work-copy h2) em {position:relative;display:inline-block}
+.site-v11 .eight-front-heading #home-title span::after,
+.site-v11 :is(.e8-family-heading,.n9-answers-heading,.work-copy h2) em::after {
+  content:"";position:absolute;pointer-events:none;left:1%;right:0;bottom:-.08em;height:.105em;
+  background:#ad6b37;clip-path:polygon(0 60%,7% 37%,30% 14%,62% 2%,91% 19%,100% 39%,98% 53%,66% 34%,32% 51%,3% 96%);
+  transform-origin:left center;
+}
+.site-v11 .eight-front-heading #home-title span::after {background:#ffd39c;bottom:-.12em}
+.site-v11 .eight-front-heading p {margin-top:1.05em}
+.site-v11 .n9-answers-heading em::after {background:#9b76ad}
+.site-v11 #workshop .work-copy h2 em::after {background:#b58840}
+.site-v11 .eight-front-heading #home-title {text-shadow:0 2px 12px #21112350}
+.site-v11 .eight-front {background-color:#faf8f2;background-image:radial-gradient(ellipse, #86738d2a 1px, transparent 1.1px);background-size:10px 10px}
+.site-v11 .eight-front-details {background:#faf8f2}
+.site-v11 .v8-catalog-photo figure {transition:none}
+.site-v11 .v8-catalog[data-photo-ready] figure {opacity:0;visibility:hidden}
+.site-v11 .v8-catalog[data-photo-ready] figure.photo-active {opacity:1;visibility:visible;z-index:1}
+.site-v11 .v8-catalog [data-stage][data-preview] {background:#efe6f3}
+@media(max-width:760px) {
+  .site-v11 .v8-catalog-photo {display:block;min-height:0;aspect-ratio:1.9;margin:20px 5px 0 1px}
+  .site-v11 .v8-catalog-photo figcaption {bottom:14px;left:10px;font-size:22px}
+  .front-controls {inset:10px 10px auto auto}
+}
+@media (max-width:760px), (any-pointer:coarse) {
+  .stage-browse:not([hidden]) {display:flex;position:absolute;z-index:3;bottom:10px;right:10px;border-radius:99px;background:#fffaf1;color:#492a58;border:1px solid #ceb6cf}
+  .stage-browse button {width:42px;height:42px}
+  .stage-browse button:first-child svg {transform:rotate(180deg)}
+}
+@media (hover:hover) {
+  .front-controls button:hover {background:#ffffff28}
+  .stage-browse button:hover {background:#eee3f0}
+}
+@keyframes pencil-ink {from{transform:scaleX(0)} to{transform:scaleX(1)}}
+@keyframes journal-appear {from{opacity:.55;transform:translateY(11px)} to{opacity:1;transform:none}}
+@keyframes panel-open {from{opacity:.3;transform:translateY(-5px)} to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  @view-transition { navigation:auto }
+  ::view-transition-old(root) {animation-duration:125ms}
+  ::view-transition-new(root) {animation-duration:200ms}
+  .front-frame {transition:opacity .86s var(--ease-photo)}
+  .site-v11 .v8-catalog[data-photo-ready] figure {transition:opacity .36s ease,visibility 0s linear .36s}
+  .site-v11 .v8-catalog[data-photo-ready] figure.photo-active {transition-delay:0s}
+  .pencil-visible {animation:journal-appear .42s var(--ease-pencil) both}
+  .pencil-visible #home-title span::after,.pencil-visible em::after,
+  .pencil-visible h2 em::after {animation:pencil-ink .62s var(--ease-pencil) .12s both}
+  .site-v11 :is(.button,.eight-front-card,.v8-invite-action,.front-controls button,.stage-browse button,.n9-answers-link,.e8-family-link) {transition:transform .18s var(--ease-pencil),background-color .18s ease}
+  .site-v11 :is(.button,.eight-front-card,.v8-invite-action,.front-controls button,.stage-browse button,.n9-answers-link,.e8-family-link):active {transform:scale(.975)}
+  .site-v11 :is(.e8-family-link,.n9-answers-link,.v8-invite-action,[data-stage])>svg {transition:translate .21s var(--ease-pencil)}
+  .site-v11 :is(.e8-family-link,.n9-answers-link,.v8-invite-action,[data-stage]):focus-visible>svg {translate:3px -1px}
+  .site-v11 .nav-dropdown[open] .nav-panel,.site-v11 .site-nav.is-open,.site-v11 .v8-visit-notes[open]>:not(summary),
+  .site-v11 [data-tabs] [role=tabpanel]:not([hidden]) {animation:panel-open .22s var(--ease-pencil) both}
+  @media(hover:hover) {
+    .site-v11 :is(.e8-family-link,.n9-answers-link,.v8-invite-action,[data-stage]):hover>svg {translate:3px -1px}
+    .site-v11 .e8-family-card .e8-family-mark {transition:transform .24s var(--ease-pencil)}
+    .site-v11 .e8-family-card:hover .e8-family-mark {transform:rotate(-6deg) translateY(-2px)}
+  }
+}
+
+
+.site-v11 .tuition-documents {display:grid;gap:.4rem;margin:1em 0 1.35em}
+.site-v11 .tuition-documents a {width:fit-content;font-weight:700;color:#54266e;text-decoration:underline;text-underline-offset:.2em}
+
+.motion-status {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

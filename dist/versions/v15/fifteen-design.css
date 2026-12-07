@@ -1,0 +1,341 @@
+.site-v14 {
+  --wrap: 1360px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --midis-orange: #e85a24;
+  --midis-charcoal: #231a2d;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Theme browser surfaces (craft-floor) */
+.site-v14 ::selection {
+  background: #eadcf5;
+  color: #1c112c;
+}
+
+.site-v14 :is(input, textarea) {
+  caret-color: #662d91;
+}
+
+.site-v14 :is(time, .eleven-tuition-rate strong, .eleven-tuition-annual, .step-number) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inline Animated School Brand Logo */
+.site-v14 .brand {
+  color: #57258c;
+  transition: transform 140ms var(--ease-out);
+}
+
+.site-v14 .brand:active {
+  transform: scale(0.97);
+}
+
+.site-v14 .site-footer .brand {
+  color: #f6effb;
+}
+
+.site-v14 .site-footer .school-logo {
+  filter: none;
+}
+
+.site-v14 .school-logo {
+  display: block;
+  width: clamp(144px, 13vw, 182px);
+  height: auto;
+  overflow: visible;
+}
+
+.site-v14 .school-logo .logo-key {
+  transform-box: fill-box;
+  transform-origin: 55% 48%;
+  transition: transform 280ms var(--ease-out);
+}
+
+.site-v14 .school-logo .logo-spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.7) translate(-2px, 2px);
+  transition: opacity 180ms ease, transform 280ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-v14 .brand:hover .logo-key {
+    transform: rotate(-11deg) scale(1.06);
+  }
+  .site-v14 .brand:hover .logo-spark {
+    opacity: 1;
+    transform: scale(1) translate(2px, -2px);
+  }
+}
+
+/* Living hand-drawn SVG accents on Practice & Timeline icons */
+@keyframes v14-svg-trace {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-v14 [data-alive-svg].is-alive svg :is(path, rect, circle, ellipse) {
+    animation: v14-svg-trace 680ms var(--ease-out) both;
+  }
+}
+
+/* Split-color warm orange touch on inner page headings & subtle elevation balance */
+.site-v14 .page-top-grid .lead::after {
+  filter: hue-rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-v14 .brand,
+  .site-v14 .school-logo .logo-key,
+  .site-v14 .school-logo .logo-spark,
+  .site-v15 .v15-hero-shape,
+  .site-v15 .v15-seven-float {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ======================================================
+   Version 15 Refinements (on top of solid v14 baseline)
+   ====================================================== */
+.site-v15 {
+  --v15-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Force pencil-drawn Caveat script instead of Georgia/Times anywhere */
+.site-v15 :is(h1, h2, h3) :is(em, .serif-note) {
+  font-family: Caveat, 'Segoe Print', cursive;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.24em;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  white-space: normal;
+}
+
+.site-v15 .step-number {
+  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep brand logo purple cleanly as in v14 */
+.site-v15 .site-header .brand {
+  color: #57258c;
+}
+
+/* Background doodles strictly behind bare paper on ALL 21 pages, smoothly drifting */
+html:has(body.site-v15),
+body.site-v15 {
+  background: #faf8f2;
+}
+
+body.site-v15 > :is(header, main, footer) {
+  position: relative;
+  z-index: 1;
+}
+
+body.site-v15 #main {
+  background: transparent;
+}
+
+.v15-bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.v15-bg-pattern {
+  position: absolute;
+  inset: -460px;
+  background-repeat: repeat;
+  background-size: 460px 460px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='460' viewBox='0 0 460 460' fill='none'%3E%3Cg stroke='rgba(102,45,145,0.08)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m48 44 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z'/%3E%3Cpath d='M165 78c18-16 40-10 58-24l18-10-6 18-12-4'/%3E%3Ccircle cx='340' cy='58' r='16' stroke-dasharray='4 5'/%3E%3Cpath d='M328 58h24M340 46v24'/%3E%3Cpath d='M86 196l28-38 14 38Z'/%3E%3Cpath d='M254 198c10-20 26-20 36 0s24 14 34-6'/%3E%3Cpath d='M388 184h34M398 184v7m10-7v5m10-5v7'/%3E%3Cpath d='M42 328c0-10 8-17 17-17s17 7 17 17-7 16-17 16-17-7-17-16Zm34 0h34v10h-7v-5h-7v6h-7'/%3E%3Cellipse cx='206' cy='340' rx='22' ry='9' transform='rotate(-26 206 340)'/%3E%3Cellipse cx='206' cy='340' rx='22' ry='9' transform='rotate(26 206 340)'/%3E%3Cpath d='m354 316 7 10 11-3-6 10 7 9-11-2-6 10-2-11-11-3 10-5Z'/%3E%3Cpath d='M118 420q16-18 32 0t32 0'/%3E%3Cpath d='M292 406l12-16 12 16m-24 14h24'/%3E%3C/g%3E%3C/svg%3E");
+  will-change: transform;
+  animation: v15BgDrift 46s linear infinite;
+}
+
+@keyframes v15BgDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(460px, 460px, 0); }
+}
+
+/* Neutral outer section wrappers stay transparent; all colored bands and content cards stay opaque */
+body.site-v15 :is(.eight-front, .e8-family-concerns, .e8-day, .v15-keys, .v14-eco, .v8-stages, .v14-moments, .n9-answers, .v8-invite, .ten-index) {
+  background: transparent;
+}
+
+body.site-v15 #main > .section:not(.page-top):not(.level-hero):not(.v3-visit) {
+  background: transparent;
+}
+
+body.site-v15 .site-header {
+  background: #faf8f2;
+}
+
+body.site-v15 .e8-day-schedule {
+  background: #ffffff;
+}
+
+body.site-v15 :is(.focus-grid article, .profile-grid article, .admission-steps article, .contacts-grid > div, .v13-faq-item, .ten-full-answer, .inquiry-card, .pricing-card, .v3-life-frame, .editorial-callout) {
+  background: #ffffff;
+}
+
+body.site-v15 :is(.article-nav, .article-body, .v10-preschool-note) {
+  background: #fffdf8;
+  border-radius: 18px;
+}
+
+body.site-v15 .ten-full-answer {
+  padding: clamp(16px, 2.2vw, 24px);
+  border-radius: 16px;
+  border: 1px solid #e2d6ea;
+}
+
+/* Smooth bento & card micro-interactions */
+body.site-v15 :is(.e8-family-card, .v14-eco-stat, .n9-answers-chapter, .focus-grid article, .profile-grid article, .admission-steps article) {
+  transition: transform 240ms var(--v15-ease-out);
+}
+
+body.site-v15 .n9-answers-chapter:nth-child(2) { transition-delay: 80ms; }
+body.site-v15 .n9-answers-chapter:nth-child(3) { transition-delay: 150ms; }
+
+@media (hover: hover) and (pointer: fine) {
+  body.site-v15 :is(.e8-family-card, .v14-eco-stat, .n9-answers-chapter, .focus-grid article, .profile-grid article, .admission-steps article):hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v15-bg-pattern {
+    animation: none;
+    transform: none;
+  }
+  body.site-v15 :is(.e8-family-card, .v14-eco-stat, .n9-answers-chapter, .focus-grid article, .profile-grid article, .admission-steps article) {
+    transition: none;
+  }
+}
+
+/* Calm Hero Background Floating Contours */
+.eight-front {
+  position: relative;
+  overflow: hidden;
+}
+
+.eight-front > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.v15-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.v15-hero-shape {
+  position: absolute;
+  color: rgba(102, 45, 145, 0.13);
+  will-change: transform;
+}
+
+.v15-hero-shape--1 {
+  top: 6%;
+  left: 3%;
+  width: 96px;
+  animation: v15HeroDriftA 22s ease-in-out infinite alternate;
+}
+
+.v15-hero-shape--2 {
+  bottom: 10%;
+  left: 44%;
+  width: 68px;
+  color: rgba(232, 90, 36, 0.14);
+  animation: v15HeroDriftB 26s ease-in-out infinite alternate;
+}
+
+.v15-hero-shape--3 {
+  top: 12%;
+  right: 4%;
+  width: 98px;
+  animation: v15HeroDriftA 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes v15HeroDriftA {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to   { transform: translate3d(18px, -14px, 0) rotate(12deg); }
+}
+
+@keyframes v15HeroDriftB {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to   { transform: translate3d(-16px, 14px, 0) rotate(-14deg); }
+}
+
+/* Looping Floating 7s in #visit ("Увидимся в школе?") */
+.v8-pass-stub {
+  position: relative;
+  overflow: hidden;
+}
+
+.v8-pass-stub > a {
+  position: relative;
+  z-index: 1;
+}
+
+.v15-sevens-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.v15-seven-float {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: -35%;
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  font-size: var(--s, 6rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.2);
+  will-change: transform, opacity;
+  animation: v15SevenRise var(--t, 14s) linear var(--d, 0s) infinite;
+}
+
+@keyframes v15SevenRise {
+  0% {
+    transform: translate3d(0, 10%, 0) rotate(var(--r, -8deg));
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.24;
+  }
+  85% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(14px, -380px, 0) rotate(calc(var(--r, -8deg) + 18deg));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v15-seven-float:nth-child(n+2) {
+    display: none;
+  }
+  .v15-seven-float:first-child {
+    bottom: auto;
+    top: -12px;
+    left: auto;
+    right: 12%;
+    font-size: 9rem;
+    opacity: 0.14;
+    transform: rotate(10deg);
+  }
+}
