@@ -39,27 +39,12 @@
   height: 100%;
   object-fit: cover;
   object-position: 54% 37%;
-  transform: scale(1.045);
-  will-change: transform;
-}
-
-@keyframes front-ken-burns {
-  from { transform: scale(1.055); }
-  to { transform: scale(1.0); }
+  transform: none;
 }
 
 @keyframes front-story-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .eight-front-poster .front-frame[data-current] .eight-front-photo {
-    animation: front-ken-burns 6.4s linear forwards;
-  }
-  .eight-front-poster[data-paused] .front-frame[data-current] .eight-front-photo {
-    animation-play-state: paused;
-  }
 }
 
 .eight-front-poster::after {

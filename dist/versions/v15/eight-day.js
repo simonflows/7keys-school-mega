@@ -19,7 +19,7 @@ function enableDayMap(section) {
       if (animateTransition && !reduced.matches && incoming.animate) {
         incoming.style.zIndex = '2';
         const anim = incoming.animate(
-          [{ opacity: 0, transform: 'scale(1.035)' }, { opacity: 1, transform: 'scale(1)' }],
+          [{ opacity: 0 }, { opacity: 1 }],
           { duration: 360, easing: 'cubic-bezier(0.33, 0, 0.2, 1)', fill: 'both' }
         );
         anim.finished.catch(() => {}).finally(() => {
