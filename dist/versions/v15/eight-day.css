@@ -264,17 +264,23 @@ html.no-js .e8-day-track { display: none; }
 .e8-day-topic:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 .e8-day-footer {
-  display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
-  gap: var(--e8-gap);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
   margin-top: var(--e8-gap);
+  padding: clamp(1rem, 2.2vw, 1.55rem) clamp(1.1rem, 2.5vw, 1.85rem);
+  border: 1px solid var(--e8-line);
+  border-radius: .95rem;
+  background: #f0e9f4;
 }
 
 .e8-day-pickup {
-  padding: clamp(.95rem, 2.25vw, 1.75rem);
-  border: 1px solid var(--e8-line);
-  border-radius: .8rem;
-  background: #f0e9f4;
+  flex: 1 1 320px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--e8-ink);
 }
 
@@ -285,8 +291,7 @@ html.no-js .e8-day-track { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  justify-self: start;
-  align-self: center;
+  flex-shrink: 0;
   width: fit-content;
   gap: .75rem;
   min-block-size: 46px;

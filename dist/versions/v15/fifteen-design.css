@@ -181,7 +181,7 @@ body.site-v15 .e8-day-schedule {
   background: #ffffff;
 }
 
-body.site-v15 :is(.focus-grid article, .profile-grid article, .admission-steps article, .contacts-grid > div, .v13-faq-item, .ten-full-answer, .inquiry-card, .pricing-card, .v3-life-frame, .editorial-callout) {
+body.site-v15 :is(.focus-grid article, .profile-grid article, .admission-steps article, .contacts-grid > :first-child, .ten-full-answer, .inquiry-card, .pricing-card, .v3-life-frame, .editorial-callout) {
   background: #ffffff;
 }
 
@@ -196,18 +196,55 @@ body.site-v15 .ten-full-answer {
   border: 1px solid #e2d6ea;
 }
 
-/* Smooth bento & card micro-interactions */
-body.site-v15 :is(.e8-family-card, .v14-eco-stat, .n9-answers-chapter, .focus-grid article, .profile-grid article, .admission-steps article) {
-  transition: transform 240ms var(--v15-ease-out);
+/* Fix FAQ accordion layout on fees, admission & inner pages */
+body.site-v15 .faq-list {
+  display: grid;
+  align-content: start;
+  align-self: start;
+  gap: 10px;
 }
 
-body.site-v15 .n9-answers-chapter:nth-child(2) { transition-delay: 80ms; }
-body.site-v15 .n9-answers-chapter:nth-child(3) { transition-delay: 150ms; }
+body.site-v15 .v13-faq-item {
+  border: 1px solid #dfd3e6;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 0;
+  overflow: hidden;
+}
+
+body.site-v15 .v13-faq-item:last-child {
+  border-bottom: 1px solid #dfd3e6;
+}
+
+body.site-v15 .v13-faq-item summary {
+  padding: 15px 20px;
+  min-height: 0;
+}
+
+body.site-v15 .v13-faq-item summary:focus-visible {
+  outline: 2px solid #662d91;
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+
+body.site-v15 .v13-faq-body {
+  padding: 0 20px 18px;
+}
+
+/* Smooth reveal + instant 0ms hover micro-interactions (never clobber opacity/translate transitions) */
+body.site-v15 :is(.e8-family-card, .v14-eco-stat, .n9-answers-chapter, .focus-grid article, .profile-grid article, .admission-steps article) {
+  transition: opacity .52s var(--v15-ease-out), translate .52s var(--v15-ease-out), transform 170ms var(--v15-ease-out);
+}
 
 @media (hover: hover) and (pointer: fine) {
   body.site-v15 :is(.e8-family-card, .v14-eco-stat, .n9-answers-chapter, .focus-grid article, .profile-grid article, .admission-steps article):hover {
     transform: translateY(-3px);
+    transition-delay: 0ms;
   }
+}
+
+[data-v13-reveal="shown"]:hover {
+  transition-delay: 0ms;
 }
 
 @media (prefers-reduced-motion: reduce) {

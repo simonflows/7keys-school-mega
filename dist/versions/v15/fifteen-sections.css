@@ -682,6 +682,20 @@ html.no-js .v15-ribbon-card { flex: initial; }
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes v15-stat-pop {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.95); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v14-eco-stats.is-counting .v14-eco-stat {
+    animation: v15-stat-pop 420ms var(--v14-ease-out) both;
+  }
+  .v14-eco-stats.is-counting .v14-eco-stat:nth-child(2) { animation-delay: 55ms; }
+  .v14-eco-stats.is-counting .v14-eco-stat:nth-child(3) { animation-delay: 110ms; }
+  .v14-eco-stats.is-counting .v14-eco-stat:nth-child(4) { animation-delay: 165ms; }
+}
+
 .v14-eco-stat dd {
   margin: .4rem 0 0;
   color: #e6dcf0;

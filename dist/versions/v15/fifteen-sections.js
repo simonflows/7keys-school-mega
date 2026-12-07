@@ -202,7 +202,7 @@ if (ecoTabsWrap) {
   });
 }
 
-/* 3. Animate #ecosystem stat counters on scroll */
+/* 3. Animate #ecosystem stat counters cleanly & quickly on scroll */
 const ecoStatsWrap = document.querySelector('.v14-eco-stats');
 if (ecoStatsWrap) {
   const statEls = [...ecoStatsWrap.querySelectorAll('dt[data-count-to], dt[data-count-range]')];
@@ -213,15 +213,17 @@ if (ecoStatsWrap) {
     if (started) return;
     started = true;
     if (reduced.matches) {
+      ecoStatsWrap.classList.add('is-counted');
       statEls.forEach(el => { el.textContent = el.dataset.finalText; });
       return;
     }
 
-    const duration = 950;
+    ecoStatsWrap.classList.add('is-counting');
+    const duration = 560;
     const easeOut = t => 1 - Math.pow(1 - t, 3);
 
     statEls.forEach((el, idx) => {
-      const delay = idx * 85;
+      const delay = idx * 55;
       const startTs = performance.now() + delay;
 
       const tick = now => {
@@ -234,8 +236,8 @@ if (ecoStatsWrap) {
 
         if (el.dataset.countRange) {
           const [startEnd, endTarget] = el.dataset.countRange.split(',').map(Number);
-          const curStart = Math.round(6 + (startEnd - 6) * k);
-          const curEnd = Math.round(12 + (endTarget - 12) * k);
+          const curStart = Math.round(startEnd * k);
+          const curEnd = Math.round(endTarget * k);
           el.textContent = `${curStart}:00–${curEnd}:00`;
         } else {
           const from = Number(el.dataset.countFrom || 0);
@@ -259,7 +261,7 @@ if (ecoStatsWrap) {
       if (!entry.isIntersecting) return;
       animateCounters();
       obs.disconnect();
-    }, { threshold: 0.2 });
+    }, { rootMargin: '0px 0px 40px 0px', threshold: 0.05 });
     obs.observe(ecoStatsWrap);
   }
 }

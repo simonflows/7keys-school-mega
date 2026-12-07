@@ -24,16 +24,12 @@ if (aliveNodes.length && 'IntersectionObserver' in window) {
   }
 }
 
-/* 2. Reveal sections & bento grids smoothly on scroll with subtle stagger */
+/* 2. Reveal v15 sections smoothly on scroll (non-overlapping with eleven-motion/thirteen-motion) */
 if ('IntersectionObserver' in window) {
   const staggerContainers = [
-    '.e8-family-grid',
-    '.v14-eco-stats',
     '.v14-moments-grid',
-    '.eleven-tuition-cards',
-    '.ten-index-group > div:last-child',
   ];
-  const delays = [0, 65, 130, 195, 250];
+  const delays = [0, 75, 140];
   for (const sel of staggerContainers) {
     for (const container of document.querySelectorAll(sel)) {
       [...container.children].forEach((child, idx) => {
@@ -43,40 +39,25 @@ if ('IntersectionObserver' in window) {
   }
 
   const v15Targets = document.querySelectorAll([
-    '.e8-family-heading',
-    '.e8-family-card',
-    '.e8-day-heading',
-    '.e8-day-map',
-    '.e8-day-periods',
-    '.e8-day-footer',
     '.v14-keys-head',
     '.v15-ribbon-viewport',
     '.v14-eco-card',
-    '.v14-eco-stat',
-    '.v8-stages-head',
-    '.v8-catalog',
-    '.ten-workshop .wrap',
     '.v14-moments-head',
     '.v14-moment-card',
-    '.n9-answers-heading',
-    '.eleven-tuition-intro',
-    '.eleven-tuition-card',
-    '.v8-pass',
-    '.page-top-grid',
-    '.level-hero .hero-grid',
     '.inquiry-card',
   ].join(','));
 
   const revealEl = el => {
     el.dataset.v13Reveal = 'shown';
     v15Observer.unobserve(el);
+    window.setTimeout(() => { el.style.removeProperty('--v13-delay'); }, 700);
   };
 
   const v15Observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) revealEl(entry.target);
     }
-  }, { rootMargin: '0px 0px -30px 0px', threshold: 0.02 });
+  }, { rootMargin: '0px 0px 40px 0px', threshold: 0.01 });
 
   for (const el of v15Targets) {
     if (reduced.matches || el.getBoundingClientRect().top <= window.innerHeight) continue;
